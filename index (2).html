@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bases normativas del Ministerio de Energía</title>
+<meta name="claude:search" content="Mapa conceptual interactivo de las leyes, políticas y proyectos de ley que sustentan al Ministerio de Energía de Chile. Se filtra por tipo, se busca por nombre o número y cada norma abre una ficha con lo que regula y su enlace oficial. Estilo sobrio en blanco, negro y gris hormigón con un acento amarillo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#151515,#ececea);--mut:light-dark(#5c5c58,#a9a9a4);--line:light-dark(#d8d8d4,#3a3a38);--con:light-dark(#d8d8d4,#33332f);--acc:#ffe600;--accInk:#151515}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.1;margin:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:36px 0 20px}
+header h1{font-size:clamp(30px,5vw,48px);max-width:18ch}
+header p{color:var(--mut);margin:12px 0 0;max-width:62ch}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+.tools input{flex:1 1 240px;height:46px;border:1px solid var(--line);border-radius:8px;padding:0 14px;background:var(--bg);font-size:16px}
+.pill{height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.sw.ley{border:2px solid currentColor}.sw.pol{background:var(--con);border:1px solid var(--mut)}.sw.pro{background:var(--acc)}
+.count{color:var(--mut);font-size:14px}
+</style>
+<header class="wrap">
+  <h1>Bases normativas del Ministerio de Energía</h1>
+  <p>Las leyes que le dan sus facultades, las que regulan cada sector, las políticas que fijan el rumbo y los proyectos de ley recientes. Toca cualquier norma para ver qué regula y abrir su texto oficial.</p>
+  <div class="tools" role="search">
+    <input id="q" type="search" placeholder="Buscar: 21.721, gas, eficiencia…" aria-label="Buscar norma">
+    <div id="filters" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    <span class="count" id="count"></span>
+  </div>
+</header>
+
+<style>
+main{display:grid;gap:24px;padding-bottom:40px}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1fr) 360px;align-items:start}}
+.hub{display:flex;justify-content:center;margin-bottom:6px}
+.hub span{background:var(--ink);color:var(--bg);padding:10px 22px;border-radius:24px;font-weight:700}
+.stem{width:1px;height:22px;background:var(--mut);margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.blk{border:1px solid var(--line);border-radius:12px;padding:16px}
+.blk h2{font-size:19px;display:flex;justify-content:space-between;gap:8px}
+.blk h2 small{color:var(--mut);font-size:13px;font-weight:400}
+.blk p{color:var(--mut);font-size:14px;margin:6px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 12px;border-radius:8px;cursor:pointer;text-align:left;font-size:14px;line-height:1.25;border:2px solid var(--ink);background:var(--bg)}
+.chip.pol{background:var(--con);border-color:var(--con)}
+.chip.pro{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.chip[aria-current=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.chip b{display:block;font-weight:700}
+.empty{color:var(--mut);padding:20px 0}
+</style>
+<main class="wrap">
+  <section aria-label="Mapa conceptual">
+    <div class="hub"><span>Ministerio de Energía</span></div>
+    <div class="stem"></div>
+    <div class="grid" id="map"></div>
+    <p class="empty" id="empty" hidden>Ninguna norma coincide con la búsqueda.</p>
+  </section>
+
+<style>
+aside{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg)}
+@media(min-width:960px){aside{position:sticky;top:16px}}
+aside .tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:12px;background:var(--con);margin-bottom:10px}
+aside .tag.pro{background:var(--acc);color:var(--accInk)}
+aside .tag.ley{background:var(--ink);color:var(--bg)}
+aside h3{font-size:24px}
+aside .meta{color:var(--mut);font-size:14px;margin:6px 0 14px}
+aside ul{padding-left:18px;margin:0 0 16px}
+aside li{margin-bottom:6px}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500}
+.hint{color:var(--mut)}
+</style>
+  <aside id="det" aria-live="polite">
+    <p class="hint">Elige una norma del mapa para ver su ficha.</p>
+  </aside>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mut);font-size:14px}
+</style>
+<footer class="wrap">
+  <p>Compilado por Ambientes Laborales, Departamento de Gestión y Desarrollo de Personas (Subsecretaría de Energía), con información al 21 de diciembre de 2026. Es material de orientación: antes de citar una norma, verifica su versión vigente en LeyChile (bcn.cl). Los estados de los proyectos de ley pueden haber cambiado.</p>
+</footer>
+
+<script>
+{
+const B=[
+ {id:"ins",t:"Institucionalidad",d:"De dónde salen las facultades del Ministerio."},
+ {id:"ele",t:"Electricidad y transmisión",d:"Generación, redes, tarifas y fiscalización."},
+ {id:"hid",t:"Hidrocarburos y combustibles",d:"Gas, precios de combustibles y estabilización."},
+ {id:"efi",t:"Eficiencia y cambio climático",d:"Uso eficiente de la energía y metas de emisiones."},
+ {id:"pol",t:"Políticas y planes",d:"El rumbo de largo plazo y su bajada por gobierno."},
+ {id:"pro",t:"Proyectos de ley 2026",d:"Lo que se aprobó o se discute este año."}
+];
+const L="https://www.bcn.cl/leychile/navegar?";
+const N=[
+ {b:"ins",k:"ley",n:"DL 2.224",s:"Crea el Ministerio y la CNE",y:"1978",p:["Crea el Ministerio de Energía y la Comisión Nacional de Energía.","Define que al Ministerio le corresponde elaborar y coordinar planes, políticas y normas del sector, velar por su cumplimiento y asesorar al Gobierno."],u:L+"idNorma=6857"},
+ {b:"ins",k:"ley",n:"Ley 20.402",s:"Pone en marcha el Ministerio",y:"2009",p:["El Ministerio comenzó a funcionar el 1 de febrero de 2010.","Articula como parte de la institucionalidad energética a la CNE, la SEC y la Comisión Chilena de Energía Nuclear."],u:L+"idNorma=1008692"},
+ {b:"ins",k:"ley",n:"Ley 20.776",s:"Perfecciona la ley del Ministerio",y:"2014",p:["Establece una SEREMI de Energía en cada región del país.","Consagra la participación ciudadana y de los actores productivos y entrega nuevas potestades al Ministerio."],u:L+"idNorma=1066889"},
+ {b:"ele",k:"ley",n:"LGSE · DFL 4/20.018",s:"Ley General de Servicios Eléctricos",y:"2006",p:["Es la norma central del sector eléctrico.","Regula la producción, el transporte, la distribución, las concesiones y las tarifas de la electricidad.","La mayoría de las leyes eléctricas posteriores la modifican."],u:L+"idNorma=258171"},
+ {b:"ele",k:"ley",n:"Ley 21.721",s:"Transición Energética",y:"2024",p:["Modifica la LGSE para que la transmisión sea un sector habilitante de la carbono neutralidad.","Permite decretar obras urgentes de transmisión fuera de la planificación anual.","Impulsa el almacenamiento y la competencia en el sector."],u:L+"idLey=21721"},
+ {b:"ele",k:"ley",n:"Ley 21.804",s:"Sistemas medianos",y:"2026",p:["Clasifica los sistemas eléctricos en cuatro tipos; un sistema mediano supera 1.500 kW y no está conectado a la red nacional.","Planificación obligatoria con renovables y almacenamiento, y regla de equidad tarifaria.","Abre camino para que los 109 sistemas aislados pasen a ser sistemas medianos.","Afecta directamente a Los Lagos, Aysén y Magallanes."],u:L+"idNorma=1221363"},
+ {b:"ele",k:"ley",n:"Ley 18.410",s:"Crea la SEC",y:"1985",p:["Crea la Superintendencia de Electricidad y Combustibles, que fiscaliza la seguridad y calidad de los servicios.","Hay un proyecto en trámite que la modifica (boletín 18752-08)."],u:L+"idLey=18410"},
+ {b:"hid",k:"ley",n:"Ley de Servicios de Gas",s:"DFL 323, modificado por Ley 20.999",y:"1931",p:["Regula la distribución de gas por red.","Desde la Ley 20.999, las distribuidoras tienen libertad tarifaria regulada con tarificación eventual si superan una rentabilidad máxima."],u:L+"idLey=20999"},
+ {b:"hid",k:"ley",n:"Ley 20.765",s:"MEPCO",y:"2014",p:["Crea el Mecanismo de Estabilización de Precios de los Combustibles.","Funciona sumando o restando un componente variable al impuesto específico de gasolinas, diésel y gas licuado."],u:L+"idLey=20765"},
+ {b:"hid",k:"ley",n:"Ley 19.030",s:"FEPP",y:"1991",p:["Crea el Fondo de Estabilización de Precios del Petróleo.","Hoy se aplica principalmente al kerosene doméstico."],u:L+"idLey=19030"},
+ {b:"efi",k:"ley",n:"Ley 21.305",s:"Eficiencia Energética",y:"2021",p:["Primera ley de eficiencia energética de Chile.","Obliga a dictar un Plan Nacional de Eficiencia Energética cada cinco años.","Incorpora el hidrógeno a las competencias del Ministerio."],u:L+"idNorma=1155887"},
+ {b:"efi",k:"ley",n:"Ley 21.455",s:"Marco de Cambio Climático",y:"2022",p:["Fija la meta de carbono neutralidad al 2050.","Obliga a cada sector, incluido energía, a tener un plan de mitigación y adaptación."],u:L+"idLey=21455"},
+ {b:"pol",k:"pol",n:"Política Energética Nacional",s:"Energía 2050, actualizada en 2022",y:"2015 · 2022",p:["Hoja de ruta de largo plazo del sector.","Tres propósitos: ambición climática, mejor calidad de vida y una nueva identidad productiva.","66 metas, entre ellas un sistema eléctrico 100% libre de emisiones al 2050.","El gobierno actual anunció su actualización en la Ruta Energética 2026–2030."],u:"https://energia.gob.cl/seguimiento-pen"},
+ {b:"pol",k:"pol",n:"Ruta Energética 2026–2030",s:"Plan de trabajo del gobierno",y:"2026",p:["Presentada en mayo de 2026, con seis ejes estratégicos.","Incluye energía más competitiva y justa, un sistema seguro y resiliente, transición energética y modernización institucional (eje 6, que contempla actualizar la Política Energética Nacional)."],u:"https://energia.gob.cl/sites/default/files/documentos/ruta_2026-2030.pdf"},
+ {b:"pol",k:"pol",n:"Plan Nacional de Eficiencia Energética",s:"2022–2026, en actualización",y:"2022",p:["Exigido por la Ley 21.305.","Entre octubre y diciembre de 2026 se hizo el proceso participativo para el próximo plan quinquenal."],u:"https://energia.gob.cl/ley-ee"},
+ {b:"pol",k:"pol",n:"Plan Sectorial de Mitigación y Adaptación",s:"Cambio climático, sector energía",y:"2024",p:["Bajada de la Ley Marco de Cambio Climático al sector energía.","Define medidas sectoriales de reducción de emisiones y adaptación."],u:L+"idNorma=1219807"},
+ {b:"pol",k:"pol",n:"PELP",s:"Planificación Energética de Largo Plazo",y:"2023–2027",p:["Proceso regulado en la LGSE que proyecta escenarios de oferta y demanda.","Identifica polos de desarrollo de generación y orienta la planificación de la transmisión."],u:"https://energia.gob.cl/seguimiento-pen"},
+ {b:"pro",k:"pro",n:"Ordenemos la Cuenta",s:"Protección tarifaria eléctrica",y:"Ley · jul 2026",p:["Paga la deuda de distribución acumulada entre 2020 y 2024 (unos US$800 millones) sin alzas inmediatas en las cuentas.","Extiende el subsidio eléctrico a 2027 y suma medidas de seguridad y calidad del servicio."],u:"https://energia.gob.cl/noticias/nacional/por-amplia-mayoria-el-congreso-despacha-ley-proyecto-ordenemos-la-cuenta"},
+ {b:"pro",k:"pro",n:"Ley 21.857",s:"Alza de combustibles",y:"Ley · nov 2026",p:["Presentada por Hacienda y Energía.","Contiene las alzas de gasolina y diésel y alivia a las empresas de transporte de carga."],u:"https://www.camara.cl/legislacion/proyectosdeley/tramitacion.aspx?prmID=19564&prmBOLETIN=18885-05"},
+ {b:"pro",k:"pro",n:"Electromovilidad",s:"Boletín 18821-08",y:"En tramitación",p:["Modifica la LGSE para facilitar la conexión de la infraestructura de carga de vehículos eléctricos y su acceso a precios libres.","En estudio en la Comisión de Minería y Energía del Senado."],u:"https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=18821-08"},
+ {b:"pro",k:"pro",n:"Compensaciones por cortes",s:"Boletín 18752-08",y:"En tramitación",p:["Modifica la Ley 18.410 para regular el caso fortuito o fuerza mayor en las compensaciones por interrupciones del suministro."],u:"https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=18752-08"},
+ {b:"pro",k:"pro",n:"Impuesto a combustibles",s:"Boletín 18894-07",y:"Primer trámite",p:["Reforma constitucional para rebajar en forma transitoria el impuesto específico a los combustibles."],u:"https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=18894-07"},
+ {b:"pro",k:"pro",n:"Reforma de redes",s:"Distribución eléctrica",y:"Anunciada · 2027",p:["El Ministerio prepara una reforma a la distribución eléctrica.","Su ingreso al Congreso está anunciado para el primer trimestre de 2027."],u:"https://cpichile.org/6-el-cronograma-y-los-ejes-del-proyecto-de-distribucion-electrica-que-prepara-la-ministra-rincon-para-inicios-de-2027/"}
+];
+N.forEach((x,i)=>x.i=i);
+const K={todo:"Todo",ley:"Leyes",pol:"Políticas y planes",pro:"Proyectos"};
+const TAG={ley:"Ley vigente",pol:"Política o plan",pro:"Proyecto o ley reciente"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+let kind="todo",sel=null;
+const $=id=>document.getElementById(id);
+$("filters").innerHTML=Object.entries(K).map(([k,v])=>`<button class="pill" data-k="${k}" aria-pressed="${k==="todo"}">${k==="todo"?"":`<span class="sw ${k}"></span>`}${v}</button>`).join("");
+function draw(){
+ const q=norm($("q").value.trim());
+ let shown=0;
+ const html=B.map(b=>{
+  const items=N.filter(x=>x.b===b.id&&(kind==="todo"||x.k===kind)&&(!q||norm(x.n+" "+x.s+" "+x.p.join(" ")).includes(q)));
+  shown+=items.length;
+  if(!items.length)return"";
+  return `<div class="blk"><h2>${b.t}<small>${items.length}</small></h2><p>${b.d}</p><div class="chips">${items.map(x=>`<button class="chip ${x.k}" data-i="${x.i}" aria-current="${sel===x.i}"><b>${esc(x.n)}</b>${esc(x.s)}</button>`).join("")}</div></div>`;
+ }).join("");
+ $("map").innerHTML=html;
+ $("empty").hidden=shown>0;
+ $("count").textContent=shown+" de "+N.length;
+}
+function show(i){
+ sel=i;const x=N[i];
+ $("det").innerHTML=`<span class="tag ${x.k}">${TAG[x.k]}</span><h3>${esc(x.n)}</h3><p class="meta">${esc(x.s)} · ${esc(x.y)}</p><ul>${x.p.map(p=>`<li>${esc(p)}</li>`).join("")}</ul><a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">Ver fuente oficial</a>`;
+ draw();
+ if(innerWidth<960)$("det").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("filters").addEventListener("click",e=>{const p=e.target.closest(".pill");if(!p)return;kind=p.dataset.k;document.querySelectorAll(".pill").forEach(b=>b.setAttribute("aria-pressed",b===p));draw()});
+$("q").addEventListener("input",draw);
+$("map").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c)show(+c.dataset.i)});
+addEventListener("claude:export",e=>e.detail.setRows("#map",N.map(x=>({Bloque:B.find(b=>b.id===x.b).t,Norma:x.n,Descripción:x.s,Año:x.y,Detalle:x.p.join(" "),Fuente:x.u}))));
+draw();
+}
+</script>
+</body>
+</html>
